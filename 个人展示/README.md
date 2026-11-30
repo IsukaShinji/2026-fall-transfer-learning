@@ -113,7 +113,7 @@ python src/dann_mnistm.py --epochs 50 --bsds-dir D:/data/BSR/BSDS500/data/images
 | 项目 | 数值 |
 |---|---|
 | 单步耗时（预计算后） | 约 0.035 s |
-| 单 epoch（938 步） | 约 30 s |
+| 单 epoch（937 步） | 约 30 s |
 | 50 epoch，一个方法 | 约 25 分钟 |
 | 两个方法都跑 | 约 50-60 分钟 |
 
