@@ -30,3 +30,5 @@ __pycache__/
 outputs_seed*/
 outputs_coral/
 outputs_fixed_seed*/
+outputs_rerun_seed*/
+outputs_rerun2_seed*/
