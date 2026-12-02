@@ -188,3 +188,6 @@ src/dann_mnistm.py   唯一源码文件，单文件可直接运行
 data/MNIST/raw/      MNIST 原始分片（torchvision 自动下载）
 outputs/             全部产出（已 gitignore）
 ```
+
+**上场材料**：`DANN域自适应汇报.pptx` 为唯一上场版本（终校后含 GIF、A-距离框、五 seed 表格等补充内容）。
+同名的 `DANN域自适应汇报/` 目录是其早期编辑源，两者已漂移，不要从源目录重新导出覆盖 PPTX。
