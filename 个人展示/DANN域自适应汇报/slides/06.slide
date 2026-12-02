@@ -38,13 +38,13 @@
         <Text style={{fontFamily:'Microsoft YaHei',color:'#D9534F',fontSize:15,lineHeight:1.45,marginTop:6}}>与普通多任务损失的本质区别：域分类损失算全部样本，但其梯度经 GRL 反转后才更新特征提取器；标签损失只算源域（原论文称 domain classifier）</Text>
       </Box>
       <Box style={{flex:1,background:'#F4F7FB',borderWidth:1,borderColor:'#C9D4E3',borderRadius:6,paddingTop:14,paddingBottom:14,paddingLeft:14,paddingRight:14}}>
-        <Text style={{fontFamily:'Microsoft YaHei',color:'#1A2230',fontSize:19,fontWeight:'bold'}}>λ 调度（论文 Eq.6）</Text>
+        <Text style={{fontFamily:'Microsoft YaHei',color:'#1A2230',fontSize:19,fontWeight:'bold'}}>λ 调度（ICML 2015 Eq.14）</Text>
         <Text style={{fontFamily:'Times New Roman',color:'#1E4FA8',fontSize:19,fontWeight:'bold',marginTop:8}}>λ_p = 2 / (1 + e^(−10·p)) − 1</Text>
         <Text style={{fontFamily:'Microsoft YaHei',color:'#4A5568',fontSize:15,lineHeight:1.5,marginTop:6}}>p 为训练进度 0→1：前期 λ≈0，特征提取器先安心学任务；后期 λ→1，对抗全力。学习率 μ_p = μ_0/(1+10p)^0.75 同步衰减</Text>
       </Box>
     </Box>
-    <Text style={{fontFamily:'Microsoft YaHei',color:'#4A5568',fontSize:17,lineHeight:1.5}}>直觉：域判别器努力分辨两域，特征提取器被反向梯度推着去混淆两域——收敛点就是"判别器猜不出域"的鞍点</Text>
-    <Text style={{fontFamily:'Microsoft YaHei',color:'#1E4FA8',fontSize:16,lineHeight:1.5}}>【课程理论对应】（课件第 6 章）：目标域误差 ≤ 源误差 + H∆H 散度 + 标注函数差异；把域判别器压到 50%，就是在直接压低 H∆H 这一项</Text>
+    <Text style={{fontFamily:'Microsoft YaHei',color:'#4A5568',fontSize:17,lineHeight:1.5}}>直觉：域判别器努力分辨两域，特征提取器被反向梯度推着混淆两域，收敛点即“判别器猜不出域”的鞍点。</Text>
+    <Text style={{fontFamily:'Microsoft YaHei',color:'#1E4FA8',fontSize:16,lineHeight:1.5}}>【课程理论对应】（课件第 6 章）：目标域误差 ≤ 源误差 + H∆H 散度 + 理想联合假设误差 ε_ideal；把域判别器压向 50%，就是在压低 H∆H 这一项。</Text>
     <Box style={{flexDirection:'row',gap:12,marginTop:2}}>
       <Box style={{flex:1,background:'#F4F7FB',borderWidth:1,borderColor:'#C9D4E3',borderRadius:6,paddingTop:10,paddingBottom:10,paddingLeft:12,paddingRight:12,alignItems:'center'}}>
         <Text style={{fontFamily:'Microsoft YaHei',color:'#1A2230',fontSize:16,fontWeight:'bold'}}>前期　λ ≈ 0</Text>

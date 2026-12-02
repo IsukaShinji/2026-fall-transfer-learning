@@ -363,7 +363,7 @@ def paired_batches(src_loader, tgt_loader, steps: int, total_steps: int):
 
 
 # ----------------------------------------------------------------------------
-# 4. 调度（论文 Eq.6 / Eq.7）
+# 4. 调度（ICML 2015 原论文 Eq.14 / Appendix C）
 # ----------------------------------------------------------------------------
 
 def lambda_schedule(p: float, gamma: float = 10.0) -> float:

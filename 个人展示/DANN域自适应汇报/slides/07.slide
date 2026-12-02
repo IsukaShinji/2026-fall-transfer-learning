@@ -22,7 +22,7 @@
     <Text style={{fontFamily:'Microsoft YaHei',color:'#8B97A8',fontSize:14,lineHeight:1.4,width:1160}}>全局降维一次完成、按帧切分坐标（避免逐帧独立降维导致的坐标漂移），帧间坐标系一致。</Text>
   </Box>
   <Box style={{position:'absolute',bottom:24,left:60,right:60,background:'#E8EFF8',paddingTop:12,paddingBottom:12,paddingLeft:20,paddingRight:20,borderRadius:4}}>
-    <Text style={{fontFamily:'Microsoft YaHei',color:'#1A2230',fontSize:20}}>两团点从完全分离到充分混合——对齐真的发生在特征层面</Text>
+    <Text style={{fontFamily:'Microsoft YaHei',color:'#1A2230',fontSize:20}}>两团点从完全分离走向充分混合，对齐发生在特征层面。</Text>
   </Box>
   <Box style={{position:'absolute',bottom:0,left:60,right:60,flexDirection:'row',justifyContent:'space-between'}}>
     <Text style={{fontFamily:'Microsoft YaHei',color:'#8B97A8',fontSize:14}}>DANN 复现 · 迁移学习课程大作业</Text>

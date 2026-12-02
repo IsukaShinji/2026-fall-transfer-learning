@@ -27,12 +27,12 @@
       </Box>
       <Box style={{height:1,background:'#D6DCE5',marginTop:8}}/>
       <Text style={{fontFamily:'Microsoft YaHei',color:'#1A2230',fontSize:20,lineHeight:1.5}}>偏移类型：协变量偏移——p(x) 变，p(y|x) 不变</Text>
-      <Text style={{fontFamily:'Microsoft YaHei',color:'#4A5568',fontSize:18,lineHeight:1.5}}>本质上：协变量偏移使训练与测试数据的独立同分布（i.i.d.）假设失效——这正是课程引入迁移学习的根本原因</Text>
+      <Text style={{fontFamily:'Microsoft YaHei',color:'#4A5568',fontSize:18,lineHeight:1.5}}>本质上：协变量偏移使训练与测试数据的独立同分布（i.i.d.）假设失效</Text>
       <Text style={{fontFamily:'Microsoft YaHei',color:'#4A5568',fontSize:18,lineHeight:1.5}}>目标域无标注，源域标签无法直接用于目标域；重训成本高、旧知识被浪费</Text>
     </Box>
   </Box>
   <Box style={{position:'absolute',bottom:24,left:60,right:60,background:'#E8EFF8',paddingTop:12,paddingBottom:12,paddingLeft:20,paddingRight:20,borderRadius:4}}>
-    <Text style={{fontFamily:'Microsoft YaHei',color:'#1A2230',fontSize:20}}>结论：源域学到的判别规则在目标域失效——这就是域偏移，也是迁移学习的用武之地</Text>
+    <Text style={{fontFamily:'Microsoft YaHei',color:'#1A2230',fontSize:20}}>源域学到的判别规则在目标域失效，这就是域偏移。</Text>
   </Box>
   <Box style={{position:'absolute',bottom:0,left:60,right:60,flexDirection:'row',justifyContent:'space-between'}}>
     <Text style={{fontFamily:'Microsoft YaHei',color:'#8B97A8',fontSize:14}}>DANN 复现 · 迁移学习课程大作业</Text>

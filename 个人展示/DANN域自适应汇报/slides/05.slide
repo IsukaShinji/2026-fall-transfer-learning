@@ -6,15 +6,15 @@
   <Box style={{flexDirection:'column',gap:20,paddingLeft:60,paddingRight:60,paddingTop:40,paddingBottom:8,flex:1}}>
     <Box style={{background:'#F4F7FB',borderWidth:1,borderColor:'#C9D4E3',borderRadius:6,paddingTop:18,paddingBottom:18,paddingLeft:22,paddingRight:22}}>
       <Text style={{fontFamily:'Microsoft YaHei',color:'#1A2230',fontSize:20,fontWeight:'bold'}}>方法一　重要性加权 —— 修数据分布</Text>
-      <Text style={{fontFamily:'Microsoft YaHei',color:'#1A2230',fontSize:17,lineHeight:1.6,marginTop:8}}>给"像目标域"的源样本加权：β(x) = 目标密度 / 源密度，一个二分类器即可估计。硬前提是源分布覆盖目标——盖不住，权重爆炸。</Text>
+      <Text style={{fontFamily:'Microsoft YaHei',color:'#1A2230',fontSize:17,lineHeight:1.6,marginTop:8}}>给“像目标域”的源样本加权：β(x) = 目标密度 / 源密度，二分类器即可估计；前提是源分布覆盖目标，否则权重爆炸。</Text>
       <Text style={{fontFamily:'Microsoft YaHei',color:'#D9534F',fontSize:15,marginTop:4}}>定位：最直觉的起点，本实验中作为方法谱系对照</Text>
     </Box>
     <Box style={{background:'#F4F7FB',borderWidth:1,borderColor:'#C9D4E3',borderRadius:6,paddingTop:18,paddingBottom:18,paddingLeft:22,paddingRight:22}}>
       <Text style={{fontFamily:'Microsoft YaHei',color:'#1A2230',fontSize:20,fontWeight:'bold'}}>方法二　CORAL —— 修特征二阶统计</Text>
-      <Text style={{fontFamily:'Microsoft YaHei',color:'#1A2230',fontSize:17,lineHeight:1.6,marginTop:8}}>把两域特征的协方差矩阵拉到一致，等于对齐"形状"而非"位置"。一行公式、无对抗、约 40 行实现，全场最稳。</Text>
-      <Text style={{fontFamily:'Microsoft YaHei',color:'#D9534F',fontSize:15,marginTop:4}}>局限：只对齐二阶统计量，高阶差异抹不平</Text>
+      <Text style={{fontFamily:'Microsoft YaHei',color:'#1A2230',fontSize:17,lineHeight:1.6,marginTop:8}}>对齐两域特征的均值与协方差（Deep CORAL 形式）。无对抗、约 90 行脚本实现；未调参单次对照实测目标域 53.00%。</Text>
+      <Text style={{fontFamily:'Microsoft YaHei',color:'#D9534F',fontSize:15,marginTop:4}}>局限：只对齐一二阶统计量，高阶纹理差异抹不平</Text>
     </Box>
-    <Text style={{fontFamily:'Microsoft YaHei',color:'#1A2230',fontSize:18,fontWeight:'bold',marginTop:2}}>三种思路各修什么 —— 从弱到强，逐级递进</Text>
+    <Text style={{fontFamily:'Microsoft YaHei',color:'#1A2230',fontSize:18,fontWeight:'bold',marginTop:2}}>三种思路各修什么：从弱到强逐级递进</Text>
     <Box style={{flexDirection:'row',alignItems:'center',gap:8}}>
       <Box style={{flex:1,background:'#F4F7FB',borderWidth:1,borderColor:'#C9D4E3',borderRadius:6,paddingTop:14,paddingBottom:14,paddingLeft:12,paddingRight:12,alignItems:'center'}}>
         <Text style={{fontFamily:'Microsoft YaHei',color:'#1A2230',fontSize:16,fontWeight:'bold'}}>加权</Text>
