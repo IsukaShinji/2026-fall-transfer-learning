@@ -729,7 +729,7 @@ def render_from_disk(mode, out_dir: Path, args):
                 f"Epoch {ep}\n"
                 f"\u76ee\u6807\u57df\u51c6\u786e\u7387: {acc_t.get(ep, float('nan')) * 100:.1f}%\n"
                 + (f"\u57df\u5224\u522b\u5668\u51c6\u786e\u7387: {dv * 100:.1f}%" if dv is not None
-                   else "\u57df\u522b\u5668\u51c6\u786e\u7387: n/a\uff08\u672a\u8bad\u7ec3\uff09"),
+                   else "\u57df\u5224\u522b\u5668\u51c6\u786e\u7387: n/a\uff08\u672a\u8bad\u7ec3\uff09"),
                 transform=ax.transAxes, va="top", ha="left", fontsize=13)
         pth = frame_dir / f"frame_{i:03d}.png"
         fig.savefig(pth, bbox_inches="tight", facecolor="white")
