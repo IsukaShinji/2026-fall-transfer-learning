@@ -1,14 +1,5 @@
+# 代码实际用到的第三方依赖（不含 torch / torchvision，见根目录 README 分平台安装）
+numpy
+matplotlib
 scikit-learn
-pandas
-seaborn
-scipy
-scikit-image
-opencv-python
-imageio
-imageio-ffmpeg
-timm
-einops
-albumentations
-captum
-tqdm
 pillow

@@ -5,6 +5,12 @@
 
 **汇报人 / Author**：黄浩博　**汇报日期**：2026-12-09
 
+## 先去哪：按需求直达
+
+- **复习/速通课程** → [迁移学习笔记.md](课件/迁移学习笔记.md)：覆盖迁移学习概论、CS330 多任务/域自适应/域泛化/元学习/终身学习、Long 理论、后训练与 PEFT、世界模型，含课件勘误与自测题。
+- **参考期末汇报** → [DANN域自适应汇报.pptx](个人展示/DANN域自适应汇报.pptx) · [逐字稿.md](个人展示/逐字稿.md) · [逐字稿.pdf](个人展示/逐字稿.pdf)。12 页，含 t-SNE 演化、消融与局限。
+- **先确认环境能跑** → 见下方复现区的 `--smoke`（约 1 分钟）。
+
 ## 主结果：特征演化动图
 
 ![DANN 训练中源域与目标域特征的 t-SNE 演化](个人展示/outputs/dann_tsne_evolution.gif)
@@ -44,6 +50,14 @@
 
 固定 λ=1 不能只用单次结果对比：同一 seed 多次运行会在收敛与塌缩之间跳变。seed43 五次为 93.49 / 11.35 / 93.54 / 95.31 / 91.44%，seed46 五次为 11.33 / 90.77 / 84.57 / 11.35 / 75.93%；15 次首次运行中 11 次塌缩。终态权重诊断显示，13 例非 NaN 塌缩的判别器输出 bias 标准差均为 0，极端个例 seed44 输出层权重 L2 达 32855。这是第 50 轮快照，因果顺序属于推断。结论限定本 10 分类、本实现设定，详见笔记第 10 章。
 
+## 关键图
+
+![四条曲线：source-only / γ=2 / γ=10 / λ 固定 1](个人展示/outputs/ablation_curves.png)
+
+![DANN 目标域与域判别器曲线](个人展示/outputs/dann_curves.png)
+
+![源域与目标域样本对比](个人展示/outputs/compare.png)
+
 ## 局限
 
 - **背景不同**：目标域用程序化纹理而非论文的 BSDS500 真实照片。基线 35.46% 对论文 57.49%，seed42 的 92.95% 对论文 81.49%，提升 +57.5 点对 +24.0 点。方向与机制一致，绝对数字不能横向比较。
@@ -74,15 +88,29 @@
 
 ## 复现
 
+PyTorch 与 torchvision 按设备选一条（代码自动选择 xpu → cuda → cpu）：
+
+```bash
+# Intel Arc XPU（本机环境，torch 2.9.0+xpu / torchvision 0.24.0+xpu）
+pip install torch==2.9.0+xpu torchvision==0.24.0+xpu --index-url https://download.pytorch.org/whl/xpu
+# NVIDIA CUDA / 纯 CPU / Mac：去 pytorch.org 按平台选对应命令安装 torch + torchvision
+```
+
+然后装其余依赖（numpy / matplotlib / scikit-learn / pillow）：
+
 ```bash
 pip install -r 个人展示/requirements.txt -c 个人展示/constraints.txt
-# 主结果（γ=10）
+# 1 分钟冒烟测试：先确认环境与数据管线通不通
+python 个人展示/src/dann_mnistm.py --smoke
+# 主结果（γ=10，约 15 分钟/50 epoch，Intel Arc 核显；CUDA 快于 CPU）
 python 个人展示/src/dann_mnistm.py --mode dann --epochs 50
 # CORAL 基线
 python 个人展示/src/coral_baseline.py --epochs 50
 # 固定 λ 消融
 python 个人展示/src/dann_mnistm.py --mode dann --epochs 50 --fixed-lambda
 ```
+
+`constraints.txt` 只锁 numpy；本机用的 `+xpu` 轮子不在 PyPI 默认源，CUDA/CPU 用户不要套用。
 
 ## 关于课件
 

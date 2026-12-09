@@ -9,11 +9,10 @@ DANN: Unsupervised Domain Adaptation by Backpropagation  (MNIST -> MNIST-M)
     1) source-only 基线：只用源域标签训练，是"不迁移"的对照
     2) DANN：在 1) 的基础上加域分类器 + 梯度反转层，是"迁移"的干预
 
-依赖（本机 .venv2 已装齐，无需再装）：
-    torch torchvision numpy matplotlib scikit-learn imageio tqdm pillow
-    注意：必须用 Intel XPU 版本的 torch（torch 2.9.0+xpu），不要装 cuda 版。
+依赖：torch torchvision numpy matplotlib scikit-learn pillow
+    设备自动选择 xpu → cuda → cpu；各平台 torch 安装命令见根目录 README。
 
-运行（在 PyCharm 里把解释器指向 .venv2 后直接 Run，或用命令行）：
+运行：
     # 冒烟测试：约 1 分钟，先确认环境通不通
     python src/dann_mnistm.py --smoke
 

@@ -1,4 +1,4 @@
-torch==2.9.0+xpu
-torchvision==0.24.0+xpu
-torchaudio==2.9.0+xpu
+# 通用约束（PyTorch 及 torchvision 不在此锁版本，按平台安装，见根目录 README）
 numpy==2.4.6
+# 本机 Intel XPU 复现环境曾使用：torch==2.9.0+xpu / torchvision==0.24.0+xpu
+# 这两个 +xpu 轮子不在 PyPI 默认源，CUDA/CPU 用户请勿套用

@@ -25,8 +25,8 @@ python src/dann_mnistm.py --mode dann   --epochs 50
 python src/dann_mnistm.py --render-only --mode both
 ```
 
-在 PyCharm 里运行时，**解释器必须指向 `.venv2`**（Python 3.11.9 + torch 2.9.0+xpu）。
-不要用 `.venv`（那是 CPU 版 torch，会白跑好几倍时间）。
+本机复现用 `.venv2`（Python 3.11.9 + torch 2.9.0+xpu，Intel Arc 核显）。
+其他平台按根目录 README 安装对应 torch 即可，代码支持 xpu → cuda → cpu 自动选择。
 
 ## 中断是安全的
 
@@ -161,7 +161,7 @@ python src/dann_mnistm.py --mode both --epochs 50 --seed 44 --out-dir outputs/s4
 | source-only（不迁移） | 99.32% | **35.46%** | n/a |
 | DANN，γ=2（调度过慢） | 98.27% | 83.30% | 64.8% |
 | DANN，γ=10（论文调度） | 98.31% | **92.95%** | 61.4% |
-| DANN，λ 固定为 1 | 98.34% | 95.05% | 56.7% |
+| DANN，λ 固定为 1 | 98.34% | 单次 95.05%（已撤回，见下文多 seed） | 56.7% |
 
 **迁移增益 +57.5 个百分点**（35.46% → 92.95%）。三条证据：目标域大幅回升；
 域判别器从 99.4% 降到 61.4% 逼近随机；源域几乎不掉。
@@ -184,9 +184,13 @@ CORAL 基线（同骨干/同数据/50 epoch）：目标域 **53.00%**（`outputs
 ## 文件说明
 
 ```
-src/dann_mnistm.py   唯一源码文件，单文件可直接运行
+src/dann_mnistm.py   训练主程序（支持 xpu/cuda/cpu）
+src/coral_baseline.py    CORAL 基线
+src/diagnose_collapse.py 崩溃种子终态权重诊断（只读，需先生成对应 ckpt）
+src/plot_ablation.py     消融图绘制
+src/env_check.py         环境自检
 data/MNIST/raw/      MNIST 原始分片（torchvision 自动下载）
-outputs/             全部产出（已 gitignore）
+outputs/             精选图/表/JSON 入库；feat/ 与 ckpt_*.pt 忽略
 ```
 
 **上场材料**：`DANN域自适应汇报.pptx` 为唯一上场版本（终校后含 GIF、A-距离框、五 seed 表格等补充内容）。
