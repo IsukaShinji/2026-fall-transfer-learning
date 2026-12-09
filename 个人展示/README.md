@@ -193,5 +193,5 @@ data/MNIST/raw/      MNIST 原始分片（torchvision 自动下载）
 outputs/             精选图/表/JSON 入库；feat/ 与 ckpt_*.pt 忽略
 ```
 
-**上场材料**：`DANN域自适应汇报.pptx` 为唯一上场版本（终校后含 GIF、A-距离框、五 seed 表格等补充内容）。
+**上场材料**：`DANN域自适应汇报.pptx` 为唯一上场版本（终校后含 GIF、A-距离框、五 seed 表格等补充内容）；`DANN域自适应汇报.pdf` 是同一份的浏览器/手机预览版。
 同名的 `DANN域自适应汇报/` 目录是其早期编辑源，两者已漂移，不要从源目录重新导出覆盖 PPTX。
