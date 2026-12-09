@@ -1,4 +1,4 @@
-# 2026-fall-transfer-learning
+# 迁移学习课程笔记 & DANN 无监督域自适应复现（PyTorch · MNIST → MNIST-M）
 
 > 2026 秋季《迁移学习》课程仓库：课件笔记 + 期末大作业「DANN 无监督域自适应复现与消融」（MNIST → MNIST-M）。
 > English: Course materials & final project for *Transfer Learning* (Fall 2026) — reproducing **DANN** (Domain-Adversarial Neural Network) on MNIST → MNIST-M.
@@ -7,9 +7,34 @@
 
 ## 先去哪：按需求直达
 
+**结果速览**：source-only 35.46% → CORAL 53.00% → DANN 92.95%（5 seed 均值 93.85% ± 1.61%）。目标域零标注，+57.5 个百分点。
+
 - **复习/速通课程** → [迁移学习笔记.md](课件/迁移学习笔记.md)：覆盖迁移学习概论、CS330 多任务/域自适应/域泛化/元学习/终身学习、Long 理论、后训练与 PEFT、世界模型，含课件勘误与自测题。
 - **参考期末汇报** → [DANN域自适应汇报.pptx](个人展示/DANN域自适应汇报.pptx) · [PPT 的 PDF 预览](个人展示/DANN域自适应汇报.pdf) · [逐字稿.md](个人展示/逐字稿.md) · [逐字稿.pdf](个人展示/逐字稿.pdf)。12 页，含 t-SNE 演化、消融与局限。
 - **先确认环境能跑** → 见下方复现区的 `--smoke`（约 1 分钟）。
+
+<details>
+<summary>迁移学习笔记 17 章目录（点击展开）</summary>
+
+0. 速览：一张知识地图
+1. 迁移学习概论（课件 60 页）
+2. 多任务学习（Stanford CS330）
+3. 领域自适应（CS330）
+4. DANN 原始论文
+5. 领域泛化（CS330）
+6. 迁移学习理论（Long，IJCAI 2021）
+7. 大模型时代的迁移：后训练与参数高效微调（PEFT）
+8. 世界模型（卢志武）
+9. 元学习与少样本学习（卢志武）
+9A. 无监督预训练与少样本学习（CS330 Lec 8–9）
+9B. 元学习中的任务构造与记忆化（CS330 Lec 10）
+9C. 终身学习（CS330 Lec 11）
+10. 勘误与疑点汇总
+11. 大作业与研讨课要求
+12. 自测清单
+附：文件—章节对照表
+
+</details>
 
 ## 主结果：特征演化动图
 
@@ -52,11 +77,16 @@
 
 ## 关键图
 
-![四条曲线：source-only / γ=2 / γ=10 / λ 固定 1](个人展示/outputs/ablation_curves.png)
-
-![DANN 目标域与域判别器曲线](个人展示/outputs/dann_curves.png)
-
-![迁移前后目标域准确率：source-only 35.46% → DANN 92.95%](个人展示/outputs/compare.png)
+<table>
+<tr>
+<td width="50%"><b>任务：MNIST → MNIST-M</b><br><img src="个人展示/outputs/sample_grid.png" alt="源域 MNIST 与目标域 MNIST-M 样本对比"></td>
+<td width="50%"><b>迁移前后准确率</b><br><img src="个人展示/outputs/compare.png" alt="source-only 35.46% 与 DANN 92.95% 柱状图"></td>
+</tr>
+<tr>
+<td width="50%"><b>四种设定曲线</b><br><img src="个人展示/outputs/ablation_curves.png" alt="source-only / γ=2 / γ=10 / λ 固定 1 四条曲线"></td>
+<td width="50%"><b>DANN 训练曲线</b><br><img src="个人展示/outputs/dann_curves.png" alt="目标域准确率与域判别器曲线"></td>
+</tr>
+</table>
 
 ## 局限
 
@@ -77,12 +107,10 @@
 
 ```
 ├── 课件/                  # 全部课程材料：课件 PDF/PPTX（不入库）+ 迁移学习笔记.md（入库）
-│   ├── DANN原论文_Ganin2015.pdf · 期末要求.txt
 ├── 个人展示/              # 期末大作业
 │   ├── src/               # dann_mnistm.py（训练）、coral_baseline.py（CORAL）、plot_ablation.py、env_check.py、diagnose_collapse.py（权重诊断）
 │   ├── outputs/ · outputs_coral/ · outputs_seed*/ · outputs_fixed_seed*/ · outputs_rerun*/  # 精选图表/JSON 入库；feat/ 与 ckpt_*.pt 忽略
 │   ├── DANN域自适应汇报.pptx · 逐字稿.md · 逐字稿.pdf   # 上场材料（12 页）
-│   ├── DANN域自适应汇报/  # 早期编辑源，已与 PPTX 漂移，勿重新导出
 │   └── README.md          # 项目说明与复现命令
 ```
 
@@ -116,7 +144,7 @@ python 个人展示/src/dann_mnistm.py --mode dann --epochs 50 --fixed-lambda
 
 `课件/` 下的 PDF/PPTX 为任课教师材料，受版权与体积（单个最大 152MB）限制**不入库**。自撰的《迁移学习笔记.md》已入库，覆盖全部课件，含勘误与自测题。
 
-DANN 原论文（Ganin & Lempitsky, ICML 2015）本地副本在 `课件/DANN原论文_Ganin2015.pdf`，公开电子版见上方参考论文列表第 1 条。
+DANN 原论文（Ganin & Lempitsky, ICML 2015）公开电子版见上方参考论文列表第 1 条（arXiv:1409.7495）。
 
 ## 授权
 
