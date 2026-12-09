@@ -5,6 +5,12 @@
 
 **汇报人 / Author**：黄浩博　**汇报日期**：2026-12-09
 
+## 主结果：特征演化动图
+
+![DANN 训练中源域与目标域特征的 t-SNE 演化](个人展示/outputs/dann_tsne_evolution.gif)
+
+25 帧，覆盖 50 个 epoch。蓝点是源域 MNIST，红点是目标域 MNIST-M。两团从分离走向混合，对应目标域准确率上升。帧间坐标系一致：先把 25 帧的特征拼在一起做一次降维，再按帧切分，不是逐帧独立降维。
+
 ## 用的什么模型：DANN（Domain-Adversarial Neural Network）
 
 复现 Ganin & Lempitsky（ICML 2015）的 DANN，在 MNIST → MNIST-M 上做**无监督域自适应**（目标域零标注）。
@@ -24,7 +30,7 @@
 - λ 调度：λ_p = 2/(1+e^(−10·p)) − 1（p 为训练进度）；学习率 μ_p = μ_0/(1+10p)^0.75
 - 数据：源域 MNIST（黑底白字）→ 目标域 MNIST-M（**本实验自建版本：程序化纹理背景**，非论文的 BSDS500 版）
 
-**核心结果**（synthetic 背景，同 seed）：
+## 核心结果
 
 | 设定 | 目标域准确率 |
 |---|---|
@@ -32,9 +38,19 @@
 | CORAL（二阶对齐基线） | 53.00% |
 | DANN，γ=2（调度过慢） | 83.30% |
 | DANN，γ=10（论文调度） | **93.85% ± 1.61%**（5 seed：92.95 / 95.98 / 91.85 / 94.84 / 93.65） |
-| DANN，λ 固定为 1 | 同 seed 多次运行不可复现：在 75–95% 收敛与约 11% 塌缩间跳变（seed43 五次 93.49/11.35/93.54/95.31/91.44%） |
+| DANN，λ 固定为 1 | 同 seed 多次运行不可复现：75–95% 收敛与约 11% 塌缩间跳变 |
 
-迁移增益 **+57.5 个百分点**（以 seed42 的 92.95% 计）。γ=10 五 seed 全稳定（93.85%±1.61%，区间 91.85–95.98%）。固定 λ 同 seed 多次运行不可复现：seed43 五次 93.49/11.35/93.54/95.31/91.44%、seed46 五次 11.33/90.77/84.57/11.35/75.93%；15 次首次运行 11 次塌缩（首轮结束前锁死 8、第 2–3 轮后续塌缩 2、首轮 NaN 发散 1）。终态权重诊断显示全部 13 例非 NaN 塌缩均有判别器 bias 标准差归零且输出锁在多数类 11.35%，极端个例 seed44 输出层权重 L2 达 32855（正常约 1.7~3.6）——支持数值不稳定边缘的判断（终态快照，因果顺序为推断）。限定本 10 分类、本实现设定。详见笔记第 10 章。
+迁移增益 **+57.5 个百分点**（seed42：35.46% → 92.95%）。γ=10 五个种子全部收敛，区间 91.85–95.98%。
+
+固定 λ=1 不能只用单次结果对比：同一 seed 多次运行会在收敛与塌缩之间跳变。seed43 五次为 93.49 / 11.35 / 93.54 / 95.31 / 91.44%，seed46 五次为 11.33 / 90.77 / 84.57 / 11.35 / 75.93%；15 次首次运行中 11 次塌缩。终态权重诊断显示，13 例非 NaN 塌缩的判别器输出 bias 标准差均为 0，极端个例 seed44 输出层权重 L2 达 32855。这是第 50 轮快照，因果顺序属于推断。结论限定本 10 分类、本实现设定，详见笔记第 10 章。
+
+## 参考论文
+
+1. Ganin & Lempitsky. *Unsupervised Domain Adaptation by Backpropagation*. ICML 2015. [arXiv:1409.7495](https://arxiv.org/abs/1409.7495) — DANN 与梯度反转层，λ 渐进调度。
+2. Sun, Feng & Saenko. *Return of Frustratingly Easy Domain Adaptation*. AAAI 2016 — CORAL，对齐特征的均值与协方差。
+3. Ben-David et al. *Analysis of Representations for Domain Adaptation*. NIPS 2006 — H∆H 散度与 proxy A-distance。
+4. Pan & Yang. *A Survey on Transfer Learning*. IEEE TKDE 22(10), 2010 — 迁移学习设定与术语。
+5. Long. *Transfer Learning: Theories, Algorithms, and Open Library*. FTL-IJCAI 2021 Tutorial — 方法谱系。
 
 ## 目录结构
 
@@ -44,7 +60,7 @@
 ├── 个人展示/              # 期末大作业
 │   ├── src/               # dann_mnistm.py（训练）、coral_baseline.py（CORAL）、plot_ablation.py、env_check.py、diagnose_collapse.py（权重诊断）
 │   ├── outputs/ · outputs_coral/ · outputs_seed*/ · outputs_fixed_seed*/ · outputs_rerun*/  # 各实验产物（gitignore，不入库）
-│   ├── DANN域自适应汇报.pptx · 逐字稿.md   # 上场两件套（12 页）
+│   ├── DANN域自适应汇报.pptx · 逐字稿.md · 逐字稿.pdf   # 上场材料（12 页）
 │   ├── DANN域自适应汇报/  # 早期编辑源，已与 PPTX 漂移，勿重新导出
 │   └── README.md          # 项目说明与复现命令
 ```
@@ -63,6 +79,6 @@ python 个人展示/src/dann_mnistm.py --mode dann --epochs 50 --fixed-lambda
 
 ## 关于课件
 
-`课件/` 下的 PDF/PPTX 为任课教师材料，受版权与体积（单个最大 152MB）限制**不入库**；自撰的《迁移学习笔记.md》（覆盖全部课件，含勘误与自测题）已入库，是本仓库最有价值的文件之一。
+`课件/` 下的 PDF/PPTX 为任课教师材料，受版权与体积（单个最大 152MB）限制**不入库**。自撰的《迁移学习笔记.md》已入库，覆盖全部课件，含勘误与自测题。
 
-DANN 原论文（Ganin & Lempitsky, ICML 2015）本地副本在 `课件/DANN原论文_Ganin2015.pdf`，公开电子版可在 arXiv（ID: 1409.7495）获取。
+DANN 原论文（Ganin & Lempitsky, ICML 2015）本地副本在 `课件/DANN原论文_Ganin2015.pdf`，公开电子版见上方参考论文列表第 1 条。
