@@ -56,7 +56,7 @@
 
 ![DANN 目标域与域判别器曲线](个人展示/outputs/dann_curves.png)
 
-![源域与目标域样本对比](个人展示/outputs/compare.png)
+![迁移前后目标域准确率：source-only 35.46% → DANN 92.95%](个人展示/outputs/compare.png)
 
 ## 局限
 
@@ -80,7 +80,7 @@
 │   ├── DANN原论文_Ganin2015.pdf · 期末要求.txt
 ├── 个人展示/              # 期末大作业
 │   ├── src/               # dann_mnistm.py（训练）、coral_baseline.py（CORAL）、plot_ablation.py、env_check.py、diagnose_collapse.py（权重诊断）
-│   ├── outputs/ · outputs_coral/ · outputs_seed*/ · outputs_fixed_seed*/ · outputs_rerun*/  # 各实验产物（gitignore，不入库）
+│   ├── outputs/ · outputs_coral/ · outputs_seed*/ · outputs_fixed_seed*/ · outputs_rerun*/  # 精选图表/JSON 入库；feat/ 与 ckpt_*.pt 忽略
 │   ├── DANN域自适应汇报.pptx · 逐字稿.md · 逐字稿.pdf   # 上场材料（12 页）
 │   ├── DANN域自适应汇报/  # 早期编辑源，已与 PPTX 漂移，勿重新导出
 │   └── README.md          # 项目说明与复现命令
@@ -99,7 +99,7 @@ pip install torch==2.9.0+xpu torchvision==0.24.0+xpu --index-url https://downloa
 然后装其余依赖（numpy / matplotlib / scikit-learn / pillow）：
 
 ```bash
-pip install -r 个人展示/requirements.txt -c 个人展示/constraints.txt
+pip install -r 个人展示/requirements.txt
 # 1 分钟冒烟测试：先确认环境与数据管线通不通
 python 个人展示/src/dann_mnistm.py --smoke
 # 主结果（γ=10，约 15 分钟/50 epoch，Intel Arc 核显；CUDA 快于 CPU）
@@ -110,10 +110,16 @@ python 个人展示/src/coral_baseline.py --epochs 50
 python 个人展示/src/dann_mnistm.py --mode dann --epochs 50 --fixed-lambda
 ```
 
-`constraints.txt` 只锁 numpy；本机用的 `+xpu` 轮子不在 PyPI 默认源，CUDA/CPU 用户不要套用。
+`constraints.txt` 只作本机环境版本记录，安装命令不强制使用；本机用的 `+xpu` 轮子不在 PyPI 默认源，CUDA/CPU 用户不要套用。
 
 ## 关于课件
 
 `课件/` 下的 PDF/PPTX 为任课教师材料，受版权与体积（单个最大 152MB）限制**不入库**。自撰的《迁移学习笔记.md》已入库，覆盖全部课件，含勘误与自测题。
 
 DANN 原论文（Ganin & Lempitsky, ICML 2015）本地副本在 `课件/DANN原论文_Ganin2015.pdf`，公开电子版见上方参考论文列表第 1 条。
+
+## 授权
+
+代码（`个人展示/src/`）采用 MIT，见 [LICENSE](LICENSE)。
+自撰笔记、PPT、逐字稿等非代码材料采用 CC BY-NC-SA 4.0，见 [LICENSE-ASSETS.md](LICENSE-ASSETS.md)。
+课件原件版权归任课教师，未入库。

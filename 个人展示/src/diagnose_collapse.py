@@ -3,7 +3,7 @@
 
 注意：下方 CKPTS 指向的 ckpt_*.pt 被 .gitignore 排除，克隆后需先自行生成：
   python src/dann_mnistm.py --mode dann --epochs 50 --seed 44 --fixed-lambda --out-dir outputs_fixed_seed44
-正常组 seed43 用同样命令但去掉 --fixed-lambda。缺失的条目脚本会打印“缺失”并跳过。
+正常组 seed43 也用带 --fixed-lambda 的命令（固定 λ 下未塌缩的对照）。缺失的条目脚本会打印“缺失”并跳过。
 """
 import sys
 from pathlib import Path
